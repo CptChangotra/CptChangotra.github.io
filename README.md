@@ -1,6 +1,6 @@
 ## Vaasu Changotra's very own landing page
 
-Click here to visit the page.
+Click [here](https://cptchangotra.github.io) to visit the page.
 
 Page contains the following information:
 - about
