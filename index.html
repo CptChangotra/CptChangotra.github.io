@@ -92,6 +92,8 @@ h2 b{color:var(--red);margin-right:14px}
 .cl>div{display:flex;align-items:center;gap:12px}
 .cl svg{width:20px;height:20px;flex-shrink:0;color:#fff}
 .cl a{color:var(--red);border-bottom:2px solid var(--red-d);font-weight:800}.cl a:hover{color:var(--gold);border-color:var(--gold)}
+.cp{background:transparent;border:1px solid var(--red-d);color:var(--dim);font:inherit;font-size:12px;padding:2px 8px;cursor:pointer;border-radius:3px;transition:border-color .15s,color .15s}
+.cp:hover,.cp.ok{border-color:var(--gold);color:var(--gold)}
 .band-ft{position:absolute;left:0;right:0;bottom:28px;color:var(--dim);font-size:13px}
 .band-ft .w{display:flex;justify-content:space-between;flex-wrap:wrap;gap:8px}
 .band-ft i{color:var(--gold);font-style:normal}
@@ -379,8 +381,8 @@ h2 b{color:var(--red);margin-right:14px}
   <div class="sh"><div class="pr"><i>❯</i> ls projects/</div><h2><b>02</b>projects</h2></div>
   <div class="cards">
     <a class="card" href="https://github.com/vorssaint/vorssaint-utils/pull/4735" target="_blank" rel="noopener"><h3>vorssaint-utils</h3><span class="fk">forked from vorssaint/vorssaint-utils</span><p>Free and open-source macOS menu bar toolkit. Open-source contribution in progress.</p><div><span class="ln" style="background:#f05138"></span>Swift</div></a>
-    <a class="card" href="https://github.com/CptChangotra/GLEIS" target="_blank" rel="noopener"><h3>GLEIS</h3><p>Academic project for the Summer 2026 iteration of Concurrent Programming at Saarland University, with emphasis on boosting multi-thread performance.</p><div><span class="ln" style="background:#dea584"></span>Rust</div></a>
-    <a class="card" href="https://github.com/CptChangotra/Saardrew_Valley" target="_blank" rel="noopener"><h3>Saardrew_Valley</h3><p>Organic farming simulation backend, built in the Software Engineering Lab at Saarland University. Educational project simulating realistic farming operations.</p><div><span class="ln" style="background:#a97bff"></span>Kotlin</div></a>
+    <a class="card" href="https://github.com/CptChangotra/GLEIS" target="_blank" rel="noopener"><h3>GLEIS</h3><p>Concurrent Programming rail-network simulator at Saarland University; Data-race &amp; deadlock-free multi-threaded design.</p><div><span class="ln" style="background:#dea584"></span>Rust</div></a>
+    <a class="card" href="https://github.com/CptChangotra/Saardrew_Valley" target="_blank" rel="noopener"><h3>Saardrew_Valley</h3><p>Organic farming simulation backend built in the Software Engineering Lab at Saarland University, with 93–97% test coverage.</p><div><span class="ln" style="background:#a97bff"></span>Kotlin</div></a>
     <a class="card" href="https://github.com/CptChangotra/sign_language_augmentation_pipeline" target="_blank" rel="noopener"><h3>sign_language_augmentation_pipeline</h3><p>Pipeline inspired by the MMS Player (DFKI) that produces synthetic data for sign language processing.</p><div><span class="ln" style="background:#3572a5"></span>Python</div></a>
   </div>
   <p style="margin-top:26px;color:var(--dim)"><span style="color:var(--gold)">→</span> more on <a href="https://github.com/CptChangotra" target="_blank" rel="noopener" style="color:var(--red);border-bottom:1px solid var(--red)">github.com/CptChangotra</a></p>
@@ -393,6 +395,7 @@ h2 b{color:var(--red);margin-right:14px}
     <!-- <div><span class="m">Current · Open Source</span><h3>Open Source Developer (macOS UX/UI)<span class="place"><span class="cm">, </span>vorssaint-utils</span></h3><p>Building window-resizing UX via hover + scroll in Swift for macOS; collaborating in Git/PR workflows with focus on UX and clean architecture.</p></div> -->
     <div><span class="m">04/2026 – 10/2026</span><h3>Programming Tutor (C, Java, Assembly)<span class="place"><span class="cm">, </span>Universität des Saarlandes</span></h3><p>Compiler Design Lab, Prof. Sebastian Hack. Led weekly tutorials for up to 30 students with live-coding sessions, memory-management feedback, and grading bi-weekly tests and exams.</p></div>
     <div><span class="m">10/2023 – 08/2026</span><h3>Salesman (Part-time)<span class="place"><span class="cm">, </span>Lidl &amp; Primark</span></h3><p>Financed full-time studies in customer-facing retail; developed strong communication and team skills.</p></div>
+    <div><span class="m">10/2023 – 10/2024</span><h3>VSi MINT Studienkolleg<span class="place"><span class="cm">, </span>Universität des Saarlandes</span></h3><p>Intensive German course (B2-C1) to meet university admission criteria.</p></div>
     <div><span class="m">01/2024 – 06/2024 · Voluntary</span><h3>Floor Representative<span class="place"><span class="cm">, </span>Wohnheim Waldhausweg 15</span></h3><p>Resident support and IT/router administration.</p></div>
   </div>
 </div></section>
@@ -402,7 +405,7 @@ h2 b{color:var(--red);margin-right:14px}
   <div class="lg">
     <div style="display:grid;gap:24px;align-content:start">
       <div><h3>// programming</h3><span class="pill">Swift</span><span class="pill">Rust</span><span class="pill">Java</span><span class="pill">Kotlin</span><span class="pill">C</span><span class="pill">Python</span><span class="pill">Assembly</span><span class="pill">OCaml</span><span class="pill">SQL</span></div>
-      <div><h3>// practices</h3><span class="pill g">Spec-driven development</span><!--<span class="pill g">Workflow Automation</span>!--><span class="pill g">Context Management</span><span class="pill g">Claude Code</span><span class="pill g">Google Antigravity</span><span class="pill">Software Design</span><span class="pill">Design Patterns</span><span class="pill">Concurrency</span><span class="pill">System Testing</span><span class="pill">Vim Motions</span><span class="pill">PR workflows</span></div>
+      <div><h3>// practices</h3><span class="pill g">Spec-driven development</span><!-- <span class="pill g">Workflow Automation</span> --><span class="pill g">Context Management</span><span class="pill g">Claude Code</span><span class="pill g">Google Antigravity</span><span class="pill">Software Design</span><span class="pill">Design Patterns</span><span class="pill">Concurrency</span><span class="pill">System Testing</span><span class="pill">Vim Motions</span><span class="pill">PR workflows</span></div>
     </div>
     <div style="display:grid;gap:24px;align-content:start">
       <div><h3>// tools</h3><span class="pill">Ollama</span><span class="pill">Hugging Face</span><span class="pill">Local LLMs</span><!-- <span class="pill">Agent Harnesses</span> --><!-- <span class="pill">MCP</span> --><span class="pill">Spring Boot</span><span class="pill">REST APIs</span><span class="pill">Docker</span><span class="pill">Git</span><span class="pill">Gradle</span><span class="pill">JUnit</span><span class="pill">Mockito</span><span class="pill">PlantUML</span><span class="pill">Linux</span></div>
@@ -418,7 +421,7 @@ h2 b{color:var(--red);margin-right:14px}
   <div class="cl">
     <div><svg viewBox="0 0 24 24" fill="currentColor" aria-label="GitHub" role="img"><path d="M12 .3a12 12 0 0 0-3.8 23.4c.6.1.8-.3.8-.6v-2c-3.3.7-4-1.6-4-1.6-.6-1.4-1.4-1.8-1.4-1.8-1-.7.1-.7.1-.7 1.2.1 1.8 1.2 1.8 1.2 1 1.8 2.8 1.3 3.5 1 .1-.8.4-1.3.8-1.6-2.7-.3-5.5-1.3-5.5-6 0-1.3.5-2.4 1.2-3.2-.1-.3-.5-1.5.1-3.2 0 0 1-.3 3.3 1.2a11.5 11.5 0 0 1 6 0C17.3 4.7 18.3 5 18.3 5c.6 1.7.2 2.9.1 3.2.8.8 1.2 1.9 1.2 3.2 0 4.6-2.8 5.6-5.5 5.9.4.4.8 1.1.8 2.2v3.3c0 .3.2.7.8.6A12 12 0 0 0 12 .3z"/></svg>→ <a href="https://github.com/CptChangotra" target="_blank" rel="noopener">github.com/CptChangotra</a></div>
     <div><svg viewBox="0 0 24 24" fill="currentColor" aria-label="LinkedIn" role="img"><path d="M19 3a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2zm-.5 15.5v-5.3a3.26 3.26 0 0 0-3.26-3.26c-.85 0-1.84.52-2.28 1.3v-1.11h-2.79v8.37h2.79v-4.93c0-.77.62-1.4 1.39-1.4a1.4 1.4 0 0 1 1.4 1.4v4.93zM6.88 8.56a1.68 1.68 0 0 0 1.68-1.68c0-.93-.75-1.69-1.68-1.69a1.69 1.69 0 0 0-1.69 1.69c0 .93.76 1.68 1.69 1.68m1.39 9.94v-8.37H5.5v8.37z"/></svg>→ <a href="https://www.linkedin.com/in/vaasuchangotra" target="_blank" rel="noopener">vaasuchangotra</a></div>
-    <div><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-label="Email" role="img"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"/></svg>→ <a href="mailto:vaasuchangotra@gmail.com?subject=Opportunity%20%E2%80%94%20Vaasu%20Changotra">vaasuchangotra@gmail.com</a></div>
+    <div><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-label="Email" role="img"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"/></svg>→ <a href="mailto:vaasuchangotra@gmail.com?subject=Opportunity%20%E2%80%94%20Vaasu%20Changotra">vaasuchangotra@gmail.com</a><button type="button" class="cp" id="cp-mail" aria-label="Copy email">copy</button></div>
     <div><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-label="Location" role="img"><path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0Z"/><circle cx="12" cy="10" r="3"/></svg>→ Saarbrücken, Germany</div>
   </div>
 </div>
@@ -673,6 +676,15 @@ secs.forEach(function(sec){
   }
 });
 checkAnchors();
+var cpMail=document.getElementById('cp-mail');
+if(cpMail){
+  cpMail.addEventListener('click',function(){
+    var addr='vaasuchangotra@gmail.com';
+    function done(){cpMail.textContent='copied!';cpMail.classList.add('ok');setTimeout(function(){cpMail.textContent='copy';cpMail.classList.remove('ok')},1600)}
+    if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(addr).then(done)}
+    else{var ta=document.createElement('textarea');ta.value=addr;document.body.appendChild(ta);ta.select();try{document.execCommand('copy');done()}finally{document.body.removeChild(ta)}}
+  });
+}
 })();
 </script>
 </body>
