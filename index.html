@@ -73,11 +73,24 @@ h2 b{color:var(--red);margin-right:14px}
 .tl>div::before{content:"";position:absolute;left:-36px;top:8px;width:14px;height:14px;background:var(--bg);border:2px solid var(--gold)}
 .tl h3{margin:0;font-size:clamp(16px,2.2vw,20px)}.tl .m{color:var(--gold);font-size:clamp(12.5px,1.5vw,14px)}
 .tl p{margin:6px 0 0;color:var(--dim);font-size:clamp(14px,1.8vw,16px)}
-.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,380px),1fr));gap:20px}
-.card{min-width:0;border:1px solid var(--red-d);background:var(--bg);padding:24px;display:flex;flex-direction:column;gap:10px;transition:border-color .15s,transform .15s}
-.card:hover{border-color:var(--red);transform:translateY(-3px)}
-.card h3{margin:0;font-size:clamp(16px,2.2vw,20px);color:var(--red);overflow-wrap:anywhere}
-.card p{margin:0;color:var(--fg);font-size:clamp(14px,1.8vw,16px);flex:1}
+.showcase{display:flex;align-items:center;gap:18px}
+.sc-view{flex:1;min-width:0;border:1px solid var(--red-d);background:var(--bg);overflow:hidden}
+.sc-track{display:flex;transition:transform .42s cubic-bezier(.22,1,.36,1);will-change:transform}
+.sc-slide{min-width:100%;display:grid;grid-template-columns:1.35fr 1fr;gap:34px;padding:34px;align-items:center}
+.sc-img{aspect-ratio:16/10;min-height:260px;border:1px solid var(--red-d);background:var(--bg2);overflow:hidden;display:flex;align-items:center;justify-content:center}
+.sc-img img{max-width:100%;max-height:100%;width:100%;height:100%;object-fit:contain;display:block}
+.sc-img svg{width:100%;height:100%;display:block}
+.sc-info{display:flex;flex-direction:column;gap:12px;min-width:0}
+.sc-info h3{margin:0;font-size:clamp(20px,2.6vw,26px);color:var(--red);overflow-wrap:anywhere}
+.sc-info p{margin:0;color:var(--fg);font-size:clamp(14.5px,1.9vw,17px);line-height:1.6}
+.sc-meta{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;margin-top:6px;font-size:15px}
+.sc-link{color:var(--red);font-weight:700;border-bottom:1px solid var(--red-d)}.sc-link:hover{color:var(--gold);border-color:var(--gold)}
+.sc-arr{width:46px;height:46px;border:1px solid var(--red-d);background:var(--bg);color:var(--fg);font:inherit;font-size:22px;line-height:1;cursor:pointer;display:grid;place-items:center;flex-shrink:0;transition:border-color .15s,color .15s,background .15s}
+.sc-arr:hover{border-color:var(--red);color:var(--gold);background:var(--bg2)}
+.sc-dots{display:flex;justify-content:center;align-items:center;gap:12px;margin-top:22px}
+.sc-dot{width:11px;height:11px;border-radius:50%;border:1px solid var(--red);background:transparent;padding:0;cursor:pointer;transition:background .2s,transform .2s,border-color .2s}
+.sc-dot.on{background:var(--red);border-color:var(--gold);transform:scale(1.25)}
+.sc-cnt{font-size:12.5px;color:var(--dim);margin-left:6px}
 .pill{display:inline-block;border:1px solid var(--red-d);padding:1px 10px;font-size:12.5px;margin:0 6px 6px 0;color:var(--fg)}
 .pill.g{border-color:var(--gold);color:var(--gold)}
 .lg{display:grid;grid-template-columns:1fr 1fr;gap:34px}
@@ -145,8 +158,7 @@ h2 b{color:var(--red);margin-right:14px}
   .ph{box-shadow:8px 8px 0 var(--red-d)}
   .cap{margin-top:14px;font-size:11.5px}
   .swap-stage{grid-column:1/-1;grid-row:2;margin-top:8px}
-  .cards{grid-template-columns:repeat(2,minmax(0,1fr));gap:18px}
-  .card{aspect-ratio:auto;min-height:220px;padding:20px}
+  .sc-slide{grid-template-columns:1fr;gap:16px;padding:18px}
   .tl .place{display:block;font-size:.88em;font-weight:600;color:var(--dim);margin-top:2px}
   .tl .place .cm{display:none}
 }
@@ -175,12 +187,9 @@ h2 b{color:var(--red);margin-right:14px}
   #about_me .st-logos{gap:8px}
   #about_me .st-logos svg{width:18px;height:18px}
   #about_me .st-logos svg[aria-label="Rust"]{width:22px!important}
-  .cards{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
-  .card{aspect-ratio:1/1;min-height:0;padding:12px;gap:6px;overflow:hidden}
-  .card h3{font-size:13px;line-height:1.2}
-  .card .fk{font-size:10px;line-height:1.2}
-  .card p{font-size:11px;line-height:1.35;overflow:hidden;display:-webkit-box;-webkit-line-clamp:4;-webkit-box-orient:vertical}
-  .card>div:last-child{font-size:11px}
+  .showcase{gap:8px}
+  .sc-arr{width:32px;height:32px;font-size:16px}
+  .sc-slide{padding:14px;gap:12px}
 }
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
 </style>
@@ -379,11 +388,66 @@ h2 b{color:var(--red);margin-right:14px}
 
 <section id="projects" class="alt"><div class="w">
   <div class="sh"><div class="pr"><i>❯</i> ls projects/</div><h2><b>02</b>projects</h2></div>
-  <div class="cards">
-    <a class="card" href="https://github.com/vorssaint/vorssaint-utils/pull/4735" target="_blank" rel="noopener"><h3>vorssaint-utils</h3><span class="fk">forked from vorssaint/vorssaint-utils</span><p>Free and open-source macOS menu bar toolkit. Open-source contribution in progress.</p><div><span class="ln" style="background:#f05138"></span>Swift</div></a>
-    <a class="card" href="https://github.com/CptChangotra/GLEIS" target="_blank" rel="noopener"><h3>GLEIS</h3><p>Concurrent Programming rail-network simulator at Saarland University; Data-race &amp; deadlock-free multi-threaded design.</p><div><span class="ln" style="background:#dea584"></span>Rust</div></a>
-    <a class="card" href="https://github.com/CptChangotra/Saardrew_Valley" target="_blank" rel="noopener"><h3>Saardrew_Valley</h3><p>Organic farming simulation backend built in the Software Engineering Lab at Saarland University, with 93–97% test coverage.</p><div><span class="ln" style="background:#a97bff"></span>Kotlin</div></a>
-    <a class="card" href="https://github.com/CptChangotra/sign_language_augmentation_pipeline" target="_blank" rel="noopener"><h3>sign_language_augmentation_pipeline</h3><p>Pipeline inspired by the MMS Player (DFKI) that produces synthetic data for sign language processing.</p><div><span class="ln" style="background:#3572a5"></span>Python</div></a>
+  <div class="showcase" role="region" aria-label="Project showcase">
+    <button type="button" class="sc-arr" id="sc-prev" aria-label="Previous project">‹</button>
+    <div class="sc-view" id="sc-view">
+      <div class="sc-track" id="sc-track">
+        <article class="sc-slide">
+          <div class="sc-img"><img src="resources/ppp.png" alt="Preview++"></div>
+          <div class="sc-info">
+            <h3>Preview++</h3>
+            <span class="fk">installable via Homebrew</span>
+            <p>An Obsidian and Preview killer for macOS power users; native, light, and fast.</p>
+            <div class="sc-meta"><span><span class="ln" style="background:#f05138"></span>Swift</span><a class="sc-link" href="https://github.com/CptChangotra/PreviewPlusPlus" target="_blank" rel="noopener">↗ github</a></div>
+          </div>
+        </article>
+        <article class="sc-slide">
+          <div class="sc-img"><img src="resources/vorssaint.gif" alt="vorssaint-utils"></div>
+          <div class="sc-info">
+            <h3>vorssaint-utils</h3>
+            <span class="fk">forked from vorssaint/vorssaint-utils</span>
+            <p>Added a scroll-to-resize feature for pinned screenshot panels—making resizing effortless instead of hunting for panel boundaries (PR #4735).</p>
+            <div class="sc-meta"><span><span class="ln" style="background:#f05138"></span>Swift</span><a class="sc-link" href="https://github.com/vorssaint/vorssaint-utils/pull/4735" target="_blank" rel="noopener">↗ view PR</a></div>
+          </div>
+        </article>
+        <article class="sc-slide">
+          <div class="sc-img"><img src="resources/gleis.gif" alt="GLEIS"></div>
+          <div class="sc-info">
+            <h3>GLEIS</h3>
+            <span class="fk">Saarland University · Concurrent Programming</span>
+            <p>Concurrent Programming rail-network simulator at Saarland University; Data-race &amp; deadlock-free multi-threaded design.</p>
+            <div class="sc-meta"><span><span class="ln" style="background:#dea584"></span>Rust</span><a class="sc-link" href="https://github.com/CptChangotra/GLEIS" target="_blank" rel="noopener">↗ github</a></div>
+          </div>
+        </article>
+        <article class="sc-slide">
+          <div class="sc-img"><img src="resources/saardrew.gif" alt="Saardrew_Valley"></div>
+          <div class="sc-info">
+            <h3>Saardrew_Valley</h3>
+            <span class="fk">Saarland University · Software Engineering Lab</span>
+            <p>Organic farming simulation backend built in the Software Engineering Lab at Saarland University, with 93–97% test coverage.</p>
+            <div class="sc-meta"><span><span class="ln" style="background:#a97bff"></span>Kotlin</span><a class="sc-link" href="https://github.com/CptChangotra/Saardrew_Valley" target="_blank" rel="noopener">↗ github</a></div>
+          </div>
+        </article>
+        <article class="sc-slide">
+          <div class="sc-img"><img src="resources/sign.gif" alt="sign_language_augmentation_pipeline"></div>
+          <div class="sc-info">
+            <h3>sign_language_augmentation_pipeline</h3>
+            <span class="fk">inspired by MMS Player (DFKI)</span>
+            <p>Pipeline inspired by the MMS Player (DFKI) that produces synthetic data for sign language processing.</p>
+            <div class="sc-meta"><span><span class="ln" style="background:#3572a5"></span>Python</span><a class="sc-link" href="https://github.com/CptChangotra/sign_language_augmentation_pipeline" target="_blank" rel="noopener">↗ github</a></div>
+          </div>
+        </article>
+      </div>
+    </div>
+    <button type="button" class="sc-arr" id="sc-next" aria-label="Next project">›</button>
+  </div>
+  <div class="sc-dots" id="sc-dots" aria-label="Select project">
+    <button type="button" class="sc-dot on" data-i="0" aria-label="Project 1 of 5"></button>
+    <button type="button" class="sc-dot" data-i="1" aria-label="Project 2 of 5"></button>
+    <button type="button" class="sc-dot" data-i="2" aria-label="Project 3 of 5"></button>
+    <button type="button" class="sc-dot" data-i="3" aria-label="Project 4 of 5"></button>
+    <button type="button" class="sc-dot" data-i="4" aria-label="Project 5 of 5"></button>
+    <span class="sc-cnt" id="sc-cnt">1 / 5</span>
   </div>
   <p style="margin-top:26px;color:var(--dim)"><span style="color:var(--gold)">→</span> more on <a href="https://github.com/CptChangotra" target="_blank" rel="noopener" style="color:var(--red);border-bottom:1px solid var(--red)">github.com/CptChangotra</a></p>
 </div></section>
@@ -669,7 +733,7 @@ window.addEventListener('keydown',function(e){
   jumpTo(row);
 });
 secs.forEach(function(sec){
-  var items=sec.querySelectorAll('.sh, .rd li, .st, .card, .w>p, .tl>div, .lg>div>div, .big, .cl>div, .band-ft');
+  var items=sec.querySelectorAll('.sh, .rd li, .st, .showcase, .sc-dots, .w>p, .tl>div, .lg>div>div, .big, .cl>div, .band-ft');
   for(var j=0;j<items.length;j++){
     items[j].classList.add('rv');
     items[j].style.transitionDelay=Math.min(j*75,520)+'ms';
@@ -685,6 +749,29 @@ if(cpMail){
     else{var ta=document.createElement('textarea');ta.value=addr;document.body.appendChild(ta);ta.select();try{document.execCommand('copy');done()}finally{document.body.removeChild(ta)}}
   });
 }
+var scTrack=document.getElementById('sc-track'),scDots=[].slice.call(document.querySelectorAll('.sc-dot')),scCnt=document.getElementById('sc-cnt'),scIdx=0;
+function setSlide(n){
+  scIdx=(n+5)%5;
+  if(scTrack)scTrack.style.transform='translateX(-'+(scIdx*100)+'%)';
+  scDots.forEach(function(d,i){d.classList.toggle('on',i===scIdx)});
+  if(scCnt)scCnt.textContent=(scIdx+1)+' / 5';
+}
+var scPrev=document.getElementById('sc-prev'),scNext=document.getElementById('sc-next'),scView=document.getElementById('sc-view');
+if(scPrev)scPrev.addEventListener('click',function(){setSlide(scIdx-1)});
+if(scNext)scNext.addEventListener('click',function(){setSlide(scIdx+1)});
+scDots.forEach(function(d){d.addEventListener('click',function(){setSlide(+d.getAttribute('data-i'))})});
+if(scView){
+  var sx=0;
+  scView.addEventListener('touchstart',function(e){sx=e.touches[0].clientX},{passive:true});
+  scView.addEventListener('touchend',function(e){var dx=e.changedTouches[0].clientX-sx;if(Math.abs(dx)>40)setSlide(scIdx+(dx<0?1:-1))},{passive:true});
+}
+window.addEventListener('keydown',function(e){
+  if(e.metaKey||e.ctrlKey||e.altKey)return;
+  var tag=(e.target&&e.target.tagName)||'';
+  if(tag==='INPUT'||tag==='TEXTAREA'||tag==='SELECT'||(e.target&&e.target.isContentEditable))return;
+  if(e.key==='ArrowLeft'||e.key==='h'){setSlide(scIdx-1)}
+  else if(e.key==='ArrowRight'||e.key==='l'){setSlide(scIdx+1)}
+});
 })();
 </script>
 </body>
