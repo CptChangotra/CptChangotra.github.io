@@ -415,6 +415,15 @@ h2 b{color:var(--red);margin-right:14px}
           </div>
         </article>
         <article class="sc-slide">
+          <div class="sc-img"><img src="resources/uds-course.png" alt="course-advisor"></div>
+          <div class="sc-info">
+            <h3>course-advisor</h3>
+            <span class="fk">Saarland University · Neo4j 5 Vector + GraphRAG</span>
+            <p>A Neo4j and AI driven graph-based unofficial course advisor for B.Sc. Computer Science students at Saarland University.</p>
+            <div class="sc-meta"><span><span class="ln" style="background:#018bff"></span>Neo4j · GraphRAG</span><a class="sc-link" href="https://github.com/CptChangotra/course-advisor" target="_blank" rel="noopener">↗ github</a></div>
+          </div>
+        </article>
+        <article class="sc-slide">
           <div class="sc-img"><img src="resources/gleis.gif" alt="GLEIS"></div>
           <div class="sc-info">
             <h3>GLEIS</h3>
@@ -446,12 +455,13 @@ h2 b{color:var(--red);margin-right:14px}
     <button type="button" class="sc-arr" id="sc-next" aria-label="Next project">›</button>
   </div>
   <div class="sc-dots" id="sc-dots" aria-label="Select project">
-    <button type="button" class="sc-dot on" data-i="0" aria-label="Project 1 of 5"></button>
-    <button type="button" class="sc-dot" data-i="1" aria-label="Project 2 of 5"></button>
-    <button type="button" class="sc-dot" data-i="2" aria-label="Project 3 of 5"></button>
-    <button type="button" class="sc-dot" data-i="3" aria-label="Project 4 of 5"></button>
-    <button type="button" class="sc-dot" data-i="4" aria-label="Project 5 of 5"></button>
-    <span class="sc-cnt" id="sc-cnt">1 / 5</span>
+    <button type="button" class="sc-dot on" data-i="0" aria-label="Project 1 of 6"></button>
+    <button type="button" class="sc-dot" data-i="1" aria-label="Project 2 of 6"></button>
+    <button type="button" class="sc-dot" data-i="2" aria-label="Project 3 of 6"></button>
+    <button type="button" class="sc-dot" data-i="3" aria-label="Project 4 of 6"></button>
+    <button type="button" class="sc-dot" data-i="4" aria-label="Project 5 of 6"></button>
+    <button type="button" class="sc-dot" data-i="5" aria-label="Project 6 of 6"></button>
+    <span class="sc-cnt" id="sc-cnt">1 / 6</span>
   </div>
   <p style="margin-top:26px;color:var(--dim)"><span style="color:var(--gold)">→</span> more on <a href="https://github.com/CptChangotra" target="_blank" rel="noopener" style="color:var(--red);border-bottom:1px solid var(--red)">github.com/CptChangotra</a></p>
 </div></section>
@@ -476,7 +486,7 @@ h2 b{color:var(--red);margin-right:14px}
       <div><h3>// practices</h3><span class="pill g">Spec-driven development</span><!-- <span class="pill g">Workflow Automation</span> --><span class="pill g">Context Management</span><span class="pill g">Claude Code</span><span class="pill g">Google Antigravity</span><span class="pill">Software Design</span><span class="pill">Design Patterns</span><span class="pill">Concurrency</span><span class="pill">System Testing</span><span class="pill">Vim Motions</span><span class="pill">PR workflows</span></div>
     </div>
     <div style="display:grid;gap:24px;align-content:start">
-      <div><h3>// tools</h3><span class="pill">Ollama</span><span class="pill">Hugging Face</span><span class="pill">Local LLMs</span><!-- <span class="pill">Agent Harnesses</span> --><!-- <span class="pill">MCP</span> --><span class="pill">Spring Boot</span><span class="pill">REST APIs</span><span class="pill">Docker</span><span class="pill">Git</span><span class="pill">Gradle</span><span class="pill">JUnit</span><span class="pill">Mockito</span><span class="pill">PlantUML</span><span class="pill">Linux</span></div>
+      <div><h3>// tools</h3><span class="pill">Neo4j</span><span class="pill">GraphRAG</span><span class="pill">Ollama</span><span class="pill">Hugging Face</span><span class="pill">Local LLMs</span><!-- <span class="pill">Agent Harnesses</span> --><!-- <span class="pill">MCP</span> --><span class="pill">Spring Boot</span><span class="pill">REST APIs</span><span class="pill">Docker</span><span class="pill">Git</span><span class="pill">Gradle</span><span class="pill">JUnit</span><span class="pill">Mockito</span><span class="pill">PlantUML</span><span class="pill">Linux</span></div>
       <div><h3>// spoken</h3><span class="pill">🇩🇪 German · C1, fluent</span><span class="pill">🇬🇧 English · C2, fluent</span><span class="pill">🇮🇳 Punjabi · mother tongue</span><span class="pill">🇮🇳 Hindi · fluent</span></div>
     </div>
   </div>
@@ -806,12 +816,12 @@ secs.forEach(function(sec){
   }
 });
 checkAnchors();
-var scTrack=document.getElementById('sc-track'),scDots=[].slice.call(document.querySelectorAll('.sc-dot')),scCnt=document.getElementById('sc-cnt'),scIdx=0;
+var scTrack=document.getElementById('sc-track'),scDots=[].slice.call(document.querySelectorAll('.sc-dot')),scCnt=document.getElementById('sc-cnt'),scIdx=0,scTotal=scDots.length||1;
 function setSlide(n){
-  scIdx=(n+5)%5;
+  scIdx=((n%scTotal)+scTotal)%scTotal;
   if(scTrack)scTrack.style.transform='translateX(-'+(scIdx*100)+'%)';
   scDots.forEach(function(d,i){d.classList.toggle('on',i===scIdx)});
-  if(scCnt)scCnt.textContent=(scIdx+1)+' / 5';
+  if(scCnt)scCnt.textContent=(scIdx+1)+' / '+scTotal;
 }
 var scPrev=document.getElementById('sc-prev'),scNext=document.getElementById('sc-next'),scView=document.getElementById('sc-view');
 if(scPrev)scPrev.addEventListener('click',function(){setSlide(scIdx-1)});
